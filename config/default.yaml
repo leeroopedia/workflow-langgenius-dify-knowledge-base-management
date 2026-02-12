@@ -1,0 +1,47 @@
+# Dify Knowledge Base Management - Default Configuration
+#
+# Copy this file and customize for your environment.
+# Environment variables override these values (prefixed with DIFY_).
+
+# Dify API connection
+api:
+  base_url: "http://localhost/v1"
+  api_key: ""  # Set via DIFY_API_KEY environment variable
+
+# Dataset defaults
+dataset:
+  indexing_technique: "high_quality"   # "high_quality" or "economy"
+  permission: "only_me"               # "only_me" or "all_team_members"
+
+# Embedding model defaults
+embedding:
+  provider: "openai"
+  model: "text-embedding-3-small"
+
+# Chunking defaults
+chunking:
+  mode: "text_model"           # "text_model", "qa_model", or "hierarchical_model"
+  max_tokens: 500
+  chunk_overlap: 50
+  separator: "\n\n"
+  pre_processing:
+    remove_extra_spaces: true
+    remove_urls_emails: false
+
+# Retrieval defaults
+retrieval:
+  search_method: "hybrid_search"  # "keyword_search", "semantic_search", "hybrid_search", "full_text_search"
+  top_k: 3
+  score_threshold: 0.5
+  score_threshold_enabled: false
+  reranking_enabled: false
+
+# Indexing monitoring
+monitoring:
+  poll_interval_seconds: 5
+  timeout_seconds: 600
+
+# Logging
+logging:
+  level: "INFO"                # DEBUG, INFO, WARNING, ERROR
+  format: "%(asctime)s | %(levelname)s | %(name)s | %(message)s"
